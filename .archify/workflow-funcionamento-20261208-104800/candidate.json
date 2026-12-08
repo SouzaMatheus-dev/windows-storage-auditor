@@ -1,0 +1,136 @@
+{
+  "schema_version": 2,
+  "diagram_type": "workflow",
+  "meta": {
+    "title": "Como a auditoria funciona",
+    "locale": "en",
+    "quality_profile": "showcase",
+    "output": ".archify/workflow-funcionamento-20261208-104800/funcionamento.html",
+    "legend": {
+      "entries": {
+        "external": { "label": "Pessoa" },
+        "security": { "label": "Controle" },
+        "backend": { "label": "Script" },
+        "database": { "label": "Resultado local" }
+      }
+    },
+    "repository": {
+      "url": "https://github.com/SouzaMatheus-dev/windows-storage-auditor.git",
+      "provider": "github",
+      "link_mode": "web",
+      "revision": "7c90afd04e7d88f9963b54baeef27d49113a69f3"
+    }
+  },
+  "lanes": [
+    { "id": "run", "label": "Auditoria" },
+    { "id": "gate", "label": "Aprovacao", "variant": "exception" }
+  ],
+  "phases": [
+    { "id": "prepare", "label": "Preparar", "fromCol": 0, "toCol": 1 },
+    { "id": "measure", "label": "Medir", "fromCol": 2, "toCol": 3, "variant": "emphasis" },
+    { "id": "decide", "label": "Decidir", "fromCol": 4, "toCol": 5 }
+  ],
+  "mainPath": ["operador", "validar", "varrer", "classificar", "relatorios", "aprovar", "arquivar"],
+  "nodes": [
+    {
+      "id": "operador",
+      "lane": "run",
+      "col": 0,
+      "type": "external",
+      "label": "Operador",
+      "sublabel": "pede a auditoria",
+      "sources": [{ "path": "README.md", "line": 15, "end_line": 19, "label": "comandos de uso" }]
+    },
+    {
+      "id": "validar",
+      "lane": "run",
+      "col": 1,
+      "type": "security",
+      "label": "Validar",
+      "sublabel": "validate.ps1",
+      "sources": [{ "path": "scripts/validate.ps1", "line": 29, "end_line": 46, "label": "comandos proibidos" }]
+    },
+    {
+      "id": "varrer",
+      "lane": "run",
+      "col": 2,
+      "type": "backend",
+      "label": "Varrer",
+      "sublabel": "scan.ps1",
+      "sources": [{ "path": "scripts/lib/SafeTreeWalker.cs", "line": 170, "end_line": 174, "label": "ignora reparse" }]
+    },
+    {
+      "id": "classificar",
+      "lane": "run",
+      "col": 3,
+      "type": "backend",
+      "label": "Classificar",
+      "sublabel": "analyze.ps1",
+      "sources": [{ "path": "scripts/analyze.ps1", "line": 367, "end_line": 373, "label": "R0 preserva" }]
+    },
+    {
+      "id": "relatorios",
+      "lane": "run",
+      "col": 4,
+      "type": "database",
+      "label": "Relatorios",
+      "sublabel": "CSV e manifesto",
+      "sources": [{ "path": "scripts/analyze.ps1", "line": 1, "end_line": 5, "label": "somente leitura" }]
+    },
+    {
+      "id": "aprovar",
+      "lane": "gate",
+      "col": 4,
+      "type": "security",
+      "label": "Aprovar",
+      "sublabel": "frase e hash",
+      "sources": [{ "path": "scripts/archive.ps1", "line": 58, "end_line": 74, "label": "gate de execucao" }]
+    },
+    {
+      "id": "parar",
+      "lane": "gate",
+      "col": 5,
+      "type": "security",
+      "label": "Parar",
+      "sublabel": "nada e movido",
+      "sources": [{ "path": "scripts/archive.ps1", "line": 58, "end_line": 66, "label": "padrao e simulacao" }]
+    },
+    {
+      "id": "arquivar",
+      "lane": "run",
+      "col": 5,
+      "type": "backend",
+      "label": "Arquivar",
+      "sublabel": "archive.ps1",
+      "sources": [{ "path": "scripts/archive.ps1", "line": 71, "end_line": 74, "label": "frase obrigatoria" }]
+    }
+  ],
+  "edges": [
+    { "id": "pedir", "from": "operador", "to": "validar", "variant": "emphasis" },
+    { "id": "seguir", "from": "validar", "to": "varrer", "label": "scripts seguros", "variant": "default" },
+    { "id": "medir", "from": "varrer", "to": "classificar", "label": "inventario", "variant": "default" },
+    { "id": "gravar", "from": "classificar", "to": "relatorios", "label": "R0 a R5", "variant": "emphasis" },
+    { "id": "revisar", "from": "relatorios", "to": "aprovar", "label": "so se for mover", "variant": "security", "role": "branch" },
+    { "id": "negar", "from": "aprovar", "to": "parar", "label": "sem frase", "variant": "security", "role": "error" },
+    { "id": "autorizar", "from": "aprovar", "to": "arquivar", "label": "frase e -Execute", "variant": "emphasis", "role": "main" }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "Leitura",
+      "items": [
+        "scan.ps1 e analyze.ps1 nao movem arquivos",
+        "Junction e symlink nao sao seguidos"
+      ]
+    },
+    {
+      "dot": "rose",
+      "title": "Movimentacao",
+      "items": [
+        "Sem -Execute, archive.ps1 apenas simula",
+        "A frase errada encerra sem copiar",
+        "restore.ps1 exige outra frase"
+      ]
+    }
+  ]
+}

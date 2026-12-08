@@ -1,0 +1,56 @@
+{
+  "schemaVersion": 1,
+  "ok": true,
+  "command": "finalize",
+  "status": "pass",
+  "type": "workflow",
+  "quality": "showcase",
+  "specification": {
+    "path": "C:\\Users\\HOME\\AppData\\Local\\Temp\\windows-storage-auditor\\.archify\\workflow-funcionamento-20261208-104800\\candidate.json",
+    "sha256": "a5fc641a4221d8935d9a465ee64944307692b70753c04e94abbf385538297f9f",
+    "bytes": 4741
+  },
+  "artifact": {
+    "path": "C:\\Users\\HOME\\AppData\\Local\\Temp\\windows-storage-auditor\\.archify\\workflow-funcionamento-20261208-104800\\funcionamento.html",
+    "sha256": "f61cf62ad28fd585ac2f73d2c644d011d13423e266417197fe2d832d05ef3ae3",
+    "bytes": 941606
+  },
+  "gates": {
+    "validate": "pass",
+    "deliver": "pass",
+    "check": "pass",
+    "browser-check": "pass"
+  },
+  "diagnostics": [],
+  "diagnosticSummary": {
+    "total": 0,
+    "shown": 0,
+    "truncated": false
+  },
+  "evidence": {
+    "receipt": "C:\\Users\\HOME\\AppData\\Local\\Temp\\windows-storage-auditor\\.archify\\workflow-funcionamento-20261208-104800\\funcionamento.finalize.json",
+    "summaryReceipt": "C:\\Users\\HOME\\AppData\\Local\\Temp\\windows-storage-auditor\\.archify\\workflow-funcionamento-20261208-104800\\funcionamento.finalize-summary.json",
+    "browserCheckReceipt": "C:\\Users\\HOME\\AppData\\Local\\Temp\\windows-storage-auditor\\.archify\\workflow-funcionamento-20261208-104800\\funcionamento.browser-check.json"
+  },
+  "repositoryReferences": {
+    "status": "verified",
+    "revision": "7c90afd04e7d88f9963b54baeef27d49113a69f3",
+    "count": 8
+  },
+  "update": {
+    "status": "current",
+    "installedVersion": "3.3.5",
+    "availableVersion": "3.3.5",
+    "releaseNotes": null,
+    "checkedAt": "2026-12-07T18:44:52.721Z",
+    "source": "cache",
+    "noticeRequired": false,
+    "noticeText": null
+  },
+  "visualReview": "not-requested",
+  "durationMs": 2514,
+  "browserCheck": {
+    "requested": true,
+    "ran": true
+  }
+}

@@ -10,6 +10,14 @@ Auditoria de armazenamento para estacoes de desenvolvimento Windows. A execucao 
 - Gera relatorios e manifestos locais.
 - Recusa movimentacao e restauracao sem aprovacao explicita no manifesto.
 
+## Funcionamento
+
+A varredura e a classificacao nao movem arquivos. O arquivamento so copia ou move quando o comando leva `-Execute` e o manifesto traz a frase `APROVO A MOVIMENTACAO DO MANIFESTO`. Sem essa frase, a execucao para.
+
+![Fluxo da auditoria: validar, varrer, classificar, gravar relatorios e arquivar somente com a frase e -Execute](docs/funcionamento.svg)
+
+O diagrama interativo esta em [funcionamento.html](.archify/workflow-funcionamento-20261208-104800/funcionamento.html).
+
 ## Uso
 
 ```powershell
