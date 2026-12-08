@@ -1,0 +1,7 @@
+logs/
+state/
+reports/*
+!reports/.gitkeep
+manifests/*
+!manifests/.gitkeep
+scripts/move-step1.ps1
